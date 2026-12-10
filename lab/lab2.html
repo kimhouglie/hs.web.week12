@@ -46,6 +46,16 @@
     꼭 들어가야 하는 것: createElement  textContent  append  forEach  querySelector
     */
     // 여기에 JavaScript를 작성하세요
+    document.body.innerHTML = '<h2>배우는 것</h2><ul id="list"></ul>';
+
+    const items = ['HTML', 'CSS', 'JavaScript'];
+    const ul = document.querySelector('#list');
+
+    items.forEach((text) => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      ul.append(li);
+    });
   </script>
 </body>
 </html>
