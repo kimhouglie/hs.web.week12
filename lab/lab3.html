@@ -46,6 +46,23 @@
     꼭 들어가야 하는 것: classList.toggle  addEventListener  textContent  querySelector
     */
     // 여기에 JavaScript를 작성하세요
+    document.body.innerHTML = `
+      <style>
+        .box { padding: 24px; border: 2px solid #cbd5e1; border-radius: 12px; transition: .2s; }
+        .box.is-on { background: #4338ca; color: #fff; border-color: #4338ca; }
+      </style>
+      <div class="box" id="box">상자</div>
+      <button id="btn">켜기 / 끄기</button>
+      <p id="state"></p>
+    `;
+
+    const box = document.querySelector('#box');
+    const state = document.querySelector('#state');
+
+    document.querySelector('#btn').addEventListener('click', () => {
+      const on = box.classList.toggle('is-on');
+      state.textContent = on ? '켜짐' : '꺼짐';
+    });
   </script>
 </body>
 </html>
